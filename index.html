@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-  <title>Sereno — Assistente Pessoal</title>
+  <title>Sereno — Um espaço calmo para o seu dia</title>
+  <meta name="description" content="Sereno: assistente de regulação sensorial e apoio social para pessoas autistas.">
   <link rel="icon" type="image/png" href="icon-192.png">
   <link rel="stylesheet" href="styles.css">
   <link rel="manifest" href="/manifest.json">
@@ -20,20 +21,20 @@
 <body>
     <div id="sensoryOverlay" class="sensory-overlay hidden">
     <div class="card onboarding-card">
-      <h2>Bem-vindo ao Sereno 🍃</h2>
-      <p>Para começarmos, configure seu ambiente de forma confortável. Você poderá mudar isso a qualquer momento.</p>
+      <h2>Este é o Sereno 🍃</h2>
+      <p>Vamos ajustar o espaço para você. São 4 perguntas curtas, sem resposta certa ou errada. Você pode mudar tudo depois, quando quiser.</p>
       
       <form id="sensoryForm">
         <div class="form-group">
-          <label for="sensoryVisual">1. Como prefere os estímulos visuais hoje?</label>
+          <label for="sensoryVisual">1. Como você prefere as cores e os estímulos visuais hoje?</label>
           <select id="sensoryVisual" required>
-            <option value="normal">Razoável (Cores normais do app)</option>
-            <option value="high">Alta Sensibilidade (Cores suaves / Baixa estimulação)</option>
+            <option value="normal">Padrão (cores normais do app)</option>
+            <option value="high">Sensível (cores suaves, menos estímulo)</option>
           </select>
         </div>
 
         <div class="form-group">
-          <label for="sensoryNoise">2. Qual som bloqueia melhor os ruídos externos para você?</label>
+          <label for="sensoryNoise">2. Qual som ajuda você a cobrir os ruídos externos?</label>
           <select id="sensoryNoise" required>
             <option value="brown">Ruído Marrom (Grave/Suave)</option>
             <option value="ocean">Ondas do Mar (Oscilante)</option>
@@ -42,15 +43,15 @@
         </div>
 
         <div class="form-group">
-          <label for="sensoryAI">3. Como você prefere receber respostas em momentos de fadiga?</label>
+          <label for="sensoryAI">3. Quando você estiver cansado, como prefere ler as minhas respostas?</label>
           <select id="sensoryAI" required>
-            <option value="direct">Textos curtos, direto ao ponto e em tópicos</option>
-            <option value="detailed">Textos mais acolhedores e explicativos</option>
+            <option value="direct">Curtas, diretas e em tópicos</option>
+            <option value="detailed">Mais acolhedoras e explicadas</option>
           </select>
         </div>
 
         <div class="form-group">
-          <label for="sensoryVisualAnimation">4. Qual padrão de animação visual mais te acalma?</label>
+          <label for="sensoryVisualAnimation">4. Qual movimento visual ajuda você a se acalmar?</label>
           <select id="sensoryVisualAnimation" required>
             <option value="breathe">Respiração (Expansão e Contração)</option>
             <option value="blob">Ondas Flutuantes (Forma Orgânica)</option>
@@ -58,11 +59,11 @@
           </select>
         </div>
 
-        <button type="submit" class="btn" style="width: 100%; margin-top: 15px;">Concluir e Entrar</button>
+        <button type="submit" class="btn" style="width: 100%; margin-top: 15px;">Salvar e entrar</button>
       </form>
     </div>
   </div>
-  <button id="panicBtn" class="panic-btn" title="Pausa Sensorial">
+  <button id="panicBtn" class="panic-btn" title="Pausa sensorial: ativa as cores suaves e toca o seu som de calma" aria-label="Pausa rápida: ativa as cores suaves e toca o seu som de calma">
     <span>🆘 Pausa Rápida</span>
   </button>
   <div class="page" id="app">
@@ -71,10 +72,10 @@
       <div style="display:flex; align-items:center; gap:16px;">
         <div class="brand">
           <h1>Sereno</h1>
-          <p>Privacidade e Inclusão</p>
+          <p>Calma, privacidade e inclusão</p>
         </div>
       </div>
-      <button id="themeBtn" class="btn ghost icon-btn" style="margin-left:auto;" title="Alternar Tema">🌙</button>
+      <button id="themeBtn" class="btn ghost icon-btn" style="margin-left:auto;" title="Alternar entre tema claro e escuro" aria-label="Alternar entre tema claro e escuro">🌙</button>
     </header>
 
     <main>
@@ -85,33 +86,33 @@
           <article class="card battery-card">
             <div class="section-title">
               <h2>Como você está?</h2>
-              <small>Bateria Social ✨ IA</small>
+              <small>Bateria social · estimada pela IA</small>
             </div>
             <div class="battery-wrapper">
               <span id="batteryIcon" class="battery-display">🔋</span>
-              <input type="range" id="socialBattery" min="0" max="100" value="80">
+              <input type="range" id="socialBattery" min="0" max="100" value="80" aria-label="Nível de bateria social, de 0 a 100">
               <div style="display:flex; justify-content:space-between; margin-top:5px; font-size:12px;">
                 <span>Esgotado</span>
                 <span id="batteryPct" class="battery-status">80%</span>
                 <span>Cheio</span>
               </div>
-              <p id="batteryAdvice" style="font-size: 13px; color: var(--accent); margin-top: 10px; min-height: 20px;">
-                Escreva no Chat ou no Tradutor para a IA calcular sua energia...
+              <p id="batteryAdvice" style="font-size: 13px; color: var(--accent); margin-top: 10px; min-height: 20px;" aria-live="polite">
+                Quando você escrever no Assistente ou no Tradutor, eu estimo sua energia aqui. Você também pode ajustar a barra manualmente.
               </p>
             </div>
             <div class="dashboard-container" style="max-width: 600px; margin: 20px auto; background: var(--bg-panel); padding: 15px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
-              <h3 style="text-align: center; margin-bottom: 10px;">📊 Histórico de Impacto Sensorial</h3>
-              <canvas id="impactChart"></canvas>
+              <h3 style="text-align: center; margin-bottom: 10px;">Histórico de impacto sensorial</h3>
+              <canvas id="impactChart" role="img" aria-label="Gráfico de linha com o histórico do seu impacto sensorial ao longo do tempo"></canvas>
             </div>
             <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--border-color);">
               <div style="margin-bottom: 8px;">
-                <strong>🔮 Previsão de Desgaste</strong>
-                <div style="font-size: 12px; color: var(--text-muted);">A IA dirá se seus planos cabem na bateria atual.</div>
+                <strong>Previsão de desgaste</strong>
+                <div style="font-size: 12px; color: var(--text-muted);">Descreva seu dia. Eu calculo se os planos cabem na sua bateria atual.</div>
               </div>
-              <textarea id="planInput" placeholder="Ex: Ir ao mercado, fazer uma prova, e ir a uma festa..." style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-main); font-family: inherit; resize: vertical; min-height: 60px; outline: none;"></textarea>
+              <textarea id="planInput" placeholder="Ex: ir ao mercado, fazer uma prova e ir a uma festa" aria-label="Atividades planejadas para hoje" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-main); font-family: inherit; resize: vertical; min-height: 60px; outline: none;"></textarea>
               <button class="btn" id="analyzePlanBtn" style="width: 100%; margin-top: 8px;">Calcular Orçamento Diário</button>
               
-              <div id="planResult" class="hidden" style="margin-top: 12px; padding: 12px; border-radius: 8px; background: var(--bg-panel); font-size: 13px; line-height: 1.5; border-left: 4px solid #4caf50;"></div>
+              <div id="planResult" class="hidden" style="margin-top: 12px; padding: 12px; border-radius: 8px; background: var(--bg-panel); font-size: 13px; line-height: 1.5; border-left: 4px solid #4caf50;" aria-live="polite"></div>
             </div>
           </article>
           
@@ -135,9 +136,9 @@
               <div style="display: flex; align-items: center; justify-content: space-between;">
                 <div>
                 <strong>Gerador de Ruído</strong>
-                <div style="font-size: 12px; color: var(--text-muted);">Bom para silenciar a mente.</div>
+                <div style="font-size: 12px; color: var(--text-muted);">Um som constante ajuda a cobrir ruídos que incomodam.</div>
         
-                <select id="noiseType" style="margin-top: 8px; padding: 5px; border-radius: 6px; background: var(--input-bg); color: var(--text-main); border: 1px solid var(--border-color); outline: none;">
+                <select id="noiseType" aria-label="Tipo de som" style="margin-top: 8px; padding: 5px; border-radius: 6px; background: var(--input-bg); color: var(--text-main); border: 1px solid var(--border-color); outline: none;">
                   <option value="brown">Ruído Marrom (Suave)</option>
                   <option value="white">Ruído Branco (Chiado)</option>
                   <option value="pink">Ruído Rosa (Equilibrado)</option>
@@ -153,28 +154,28 @@
 
           <article class="card">
             <div class="section-title">
-              <h2>🎨 Mascaramento Visual</h2>
+              <h2>Mascaramento visual</h2>
             </div>
-            <p>Ative uma animação geométrica minimalista para ajudar a reduzir a sobrecarga visual.</p>
+            <p>Abre uma tela escura com um movimento lento e simples. Ajuda a descansar os olhos quando há estímulo demais.</p>
             
             <div style="margin-top: 15px;">
-              <strong>Padrão de Animação</strong>
-              <select id="visualType" style="margin-top: 8px; width: 100%; padding: 5px; border-radius: 6px; background: var(--input-bg); color: var(--text-main); border: 1px solid var(--border-color); outline: none;">
+              <strong>Padrão de animação</strong>
+              <select id="visualType" aria-label="Padrão de animação" style="margin-top: 8px; width: 100%; padding: 5px; border-radius: 6px; background: var(--input-bg); color: var(--text-main); border: 1px solid var(--border-color); outline: none;">
                 <option value="breathe">Respiração (Expansão e Contração)</option>
                 <option value="blob">Ondas Flutuantes (Forma Orgânica)</option>
                 <option value="aurora">Aurora (Transição Suave de Cores)</option>
               </select>
             </div>
 
-            <button class="btn ghost" id="visualMaskBtn" style="width: 100%; margin-top: 15px;">Acessar Espaço de Calmaria</button>
+            <button class="btn ghost" id="visualMaskBtn" style="width: 100%; margin-top: 15px;">Abrir Espaço de Calmaria</button>
           </article>
         </aside>
 
         <div id="visualMaskOverlay" class="visual-mask-hidden">
-          <button id="closeVisualMaskBtn" class="close-mask-btn">✕ Sair do Modo Calmaria</button>
+          <button id="closeVisualMaskBtn" class="close-mask-btn">✕ Sair do Espaço de Calmaria</button>
           <div class="calm-container">
             <div id="visualShape" class="shape-breathe"></div>
-            <p class="breathing-guide">Acompanhe o movimento... Inspire... Expire...</p>
+            <p class="breathing-guide">Acompanhe o movimento com a sua respiração. Sem pressa.</p>
           </div>
         </div>
 
@@ -185,17 +186,17 @@
             <small>Texto e Imagem</small>
           </div>
           <div class="chat-container">
-            <div id="chatHistory" class="chat-history">
-              <div class="message ai-msg">Olá. Posso analisar ambientes (foto) ou ajudar com situações sociais.</div>
+            <div id="chatHistory" class="chat-history" aria-live="polite">
+              <div class="message ai-msg">Olá. Eu sou o Sereno. Posso olhar a foto de um ambiente e apontar o que pode incomodar, ou ajudar você a pensar em uma situação social.</div>
             </div>
             <div id="filePreview" class="file-preview hidden">
               <span id="fileName">arquivo.jpg</span>
-              <button class="close-preview" id="clearFile">✕</button>
+              <button class="close-preview" id="clearFile" aria-label="Remover foto">✕</button>
             </div>
             <div class="chat-input-area">
               <input type="file" id="mediaInput" accept="image/*" style="display:none">
-              <button class="btn ghost icon-btn" id="attachBtn" title="Anexar Foto">📷</button>
-              <input type="text" id="userTextInput" placeholder="Digite aqui...">
+              <button class="btn ghost icon-btn" id="attachBtn" title="Anexar uma foto do ambiente" aria-label="Anexar uma foto do ambiente">📷</button>
+              <input type="text" id="userTextInput" placeholder="Escreva aqui. Não precisa estar organizado." aria-label="Mensagem para o Sereno">
               <button class="btn" id="sendBtn">Enviar</button>
             </div>
           </div>
@@ -209,7 +210,7 @@
           <div>
             <label class="toggle">
               <div><strong>Microfone</strong><br><small>Detectar ruídos</small></div>
-              <div class="switch" id="micSwitch"><div class="knob"></div></div>
+              <div class="switch" id="micSwitch" role="switch" aria-checked="false" aria-label="Detectar ruídos pelo microfone" tabindex="0"><div class="knob"></div></div>
             </label>
             <div class="meter"><i id="soundLevel" style="width: 10%;"></i></div>
             <div style="margin-top:5px; font-size:12px">Nível: <span id="levelPct">10%</span></div>
@@ -221,9 +222,9 @@
 
         <article class="card">
           <div class="section-title">
-            <h2>👁️ Monitoramento de Luz Ambiente</h2>
+            <h2>Monitoramento de luz ambiente</h2>
           </div>
-          <p>Monitore flashes ou luzes muito intensas que possam causar sobrecarga visual.</p>
+          <p>Usa a câmera para avisar quando há flashes ou luzes muito fortes. As imagens não são gravadas nem enviadas.</p>
           
           <div class="battery-wrapper">
             <span class="battery-display" id="lightIcon">☀️</span>
@@ -237,35 +238,35 @@
 
         <article class="card">
           <div class="section-title">
-            <h2>📖 Diário de Gatilhos</h2>
-            <small>Identificação de Padrões</small>
+            <h2>Diário de gatilhos</h2>
+            <small>Identificação de padrões</small>
           </div>
           <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 15px;">
-            Acompanhe o que tem afetado sua bateria social e peça para a IA analisar seus ofensores sensoriais.
+            Aqui ficam registrados os momentos que pesaram na sua bateria. Quando quiser, eu procuro padrões entre eles.
           </p>
           
           <div id="triggerList" style="max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; padding-right: 5px;">
-            <p style="color: var(--text-muted); font-size: 13px; text-align: center;">Carregando histórico...</p>
+            <p style="color: var(--text-muted); font-size: 13px; text-align: center;">Carregando seu histórico...</p>
           </div>
 
           <button class="btn ghost" id="analyzeTriggersBtn" style="width: 100%;">✨ Analisar Padrões com IA</button>
           
-          <div id="triggerAnalysisResult" class="hidden" style="margin-top: 15px; padding: 15px; border-radius: 8px; background: var(--script-bg); border-left: 4px solid var(--accent); font-size: 14px; line-height: 1.5;"></div>
+          <div id="triggerAnalysisResult" class="hidden" style="margin-top: 15px; padding: 15px; border-radius: 8px; background: var(--script-bg); border-left: 4px solid var(--accent); font-size: 14px; line-height: 1.5;" aria-live="polite"></div>
         </article>
 
         <article class="card">
           <div class="section-title">
             <h2>Tradutor Social</h2>
-            <small>De direto para polido</small>
+            <small>De direto para educado</small>
           </div>
           <div style="display:flex; flex-direction:column; gap:10px;">
-            <label style="font-size:12px; color:var(--text-muted)">Sua intenção (Direta):</label>
+            <label style="font-size:12px; color:var(--text-muted)">O que você quer dizer, do jeito que for:</label>
             <div style="display:flex; gap:8px;">
-              <input type="text" id="rawInput" placeholder="Ex: Não vou, estou cansado." style="flex:1; padding:10px; border-radius:8px; border:1px solid var(--border-color); outline:none; background:var(--input-bg); color:var(--text-main);">
+              <input type="text" id="rawInput" placeholder="Ex: Não vou, estou cansado." aria-label="Frase que você quer suavizar" style="flex:1; padding:10px; border-radius:8px; border:1px solid var(--border-color); outline:none; background:var(--input-bg); color:var(--text-main);">
               <button class="btn" id="translateBtn">✨ Suavizar</button>
             </div>
             <div id="politeResult" class="hidden" style="background:var(--success-bg); border:1px solid var(--success-border); padding:15px; border-radius:8px; margin-top:10px;">
-              <label style="font-size:12px; color:var(--success-text); font-weight:bold;">Sugestão:</label>
+              <label style="font-size:12px; color:var(--success-text); font-weight:bold;">Sugestão, mantendo o seu sentido:</label>
               <p id="translatedText" style="margin:5px 0; font-style:italic; color:var(--success-text);"></p>
               <button class="btn ghost" style="font-size:12px; padding:5px 10px; background:var(--card-bg);" onclick="copiarTraducao()">Copiar</button>
             </div>
@@ -288,12 +289,12 @@
           <h3>Configurações e Privacidade</h3>
           <p>Seus dados de bateria social e conversas ficam apenas de forma local.</p>
           
-          <button class="btn ghost" id="reopenSensoryBtn" style="margin-top:10px; width:100%">⚙️ Alterar Preferências Sensoriais</button>
+          <button class="btn ghost" id="reopenSensoryBtn" style="margin-top:10px; width:100%">⚙️ Alterar preferências sensoriais</button>
           
-          <button class="btn warn" id="clearDataBtn" style="margin-top:10px; width:100%">Limpar Todos os Dados</button>
+          <button class="btn warn" id="clearDataBtn" style="margin-top:10px; width:100%">Limpar todos os dados</button>
         </div>
       </aside>
-      <p>Sereno — Assistente de apoio cotidiano. Não substitui terapia convencional.</p>
+      <p>Sereno é um apoio para o dia a dia. Não substitui terapia nem acompanhamento profissional.</p>
     </footer>
 
   </div>

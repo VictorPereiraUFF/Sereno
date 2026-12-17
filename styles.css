@@ -93,6 +93,18 @@ header { display: flex; align-items: center; margin-bottom: 24px; }
 .chat-input-area input:focus { border-color: var(--accent); }
 .hidden { display: none !important; }
 
+/* --- Foco visível para navegação por teclado (previsibilidade) --- */
+.btn:focus-visible,
+.icon-btn:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.switch:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.switch { outline-offset: 4px; }
+
 /* Controles */
 .toggle { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; cursor: pointer; }
 .switch { width: 48px; height: 28px; background: var(--border-color); border-radius: 99px; position: relative; transition: background 0.2s; }
@@ -189,7 +201,7 @@ body.low-stimulus.dark-mode {
 }
 
 .shake-animation {
-  animation: shake 0.5s ease-in-out infinite;
+  animation: shake 0.5s ease-in-out 3; /* 3 repetições, não infinito */
   display: inline-block;
   color: var(--danger);
 }
@@ -517,4 +529,29 @@ aside .card {
 
 aside .card:last-child {
   margin-bottom: 0;
+}
+/* =========================================
+   RESPEITO A "REDUZIR MOVIMENTO" DO SISTEMA
+   (AASPIRE / WCAG 2.2.2 — controle sobre movimento)
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Mantém os elementos "acalmantes" visíveis, só sem o movimento contínuo */
+  .circle,
+  .shape-breathe,
+  .shape-blob,
+  .shape-aurora {
+    animation: none !important;
+    transform: scale(1.1);
+  }
+
+  .shake-animation {
+    animation: none !important;
+  }
 }

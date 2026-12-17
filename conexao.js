@@ -491,8 +491,19 @@ function setupMicSimulation() {
     let simLevel = 8;
 
     if(micSwitch) {
-        micSwitch.parentElement.addEventListener('click', () => {
+        const alternarSwitch = () => {
             micSwitch.classList.toggle('on');
+            micSwitch.setAttribute('aria-checked', micSwitch.classList.contains('on'));
+        };
+
+        micSwitch.parentElement.addEventListener('click', alternarSwitch);
+
+        // Permite alternar com o teclado (Enter ou Espaço), já que agora tem role="switch"
+        micSwitch.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                alternarSwitch();
+            }
         });
 
         setInterval(() => {
